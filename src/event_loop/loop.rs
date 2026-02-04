@@ -182,6 +182,11 @@ impl EventLoop {
                 Err(e) if e.kind() == io::ErrorKind::WouldBlock => {
                     break;
                 }
+                Err(e) if e.raw_os_error() == Some(5) => {
+                    // EIO (error 5) is expected when PTY slave closes (e.g., child exits)
+                    self.running = false;
+                    break;
+                }
                 Err(e) => return Err(TermmateError::Io(e)),
             }
         }
