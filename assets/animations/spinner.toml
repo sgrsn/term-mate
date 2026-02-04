@@ -1,0 +1,33 @@
+[animation]
+name = "spinner"
+fps = 10.0
+loop_mode = "loop"
+transparent_char = " "
+
+[[frames]]
+lines = [
+    "   ",
+    " | ",
+    "   ",
+]
+
+[[frames]]
+lines = [
+    "   ",
+    " / ",
+    "   ",
+]
+
+[[frames]]
+lines = [
+    "   ",
+    " - ",
+    "   ",
+]
+
+[[frames]]
+lines = [
+    "   ",
+    " \\ ",
+    "   ",
+]

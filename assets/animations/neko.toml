@@ -1,0 +1,33 @@
+[animation]
+name = "neko"
+fps = 4.0
+loop_mode = "loop"
+transparent_char = " "
+
+[[frames]]
+lines = [
+    "  /\\_/\\  ",
+    " ( o.o ) ",
+    "  > ^ <  ",
+]
+
+[[frames]]
+lines = [
+    "  /\\_/\\  ",
+    " ( -.- ) ",
+    "  > ^ <  ",
+]
+
+[[frames]]
+lines = [
+    "  /\\_/\\  ",
+    " ( o.o ) ",
+    "  > ^ <  ",
+]
+
+[[frames]]
+lines = [
+    "  /\\_/\\  ",
+    " ( ^.^ ) ",
+    "  > ^ <  ",
+]
