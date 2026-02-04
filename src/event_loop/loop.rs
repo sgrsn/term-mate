@@ -223,7 +223,14 @@ impl EventLoop {
             sprite.update_position(rows as usize, cols as usize);
         }
 
-        // Force full redraw
+        // Clear the physical terminal to prevent ghosting from old content
+        let mut stdout = io::stdout();
+        stdout
+            .write_all(b"\x1b[2J\x1b[H")
+            .map_err(TermmateError::Io)?;
+        stdout.flush().map_err(TermmateError::Io)?;
+
+        // Force full redraw by resetting prev_composited
         self.prev_composited = vec![vec![Cell::default(); cols as usize]; rows as usize];
         self.render()?;
 
