@@ -9,6 +9,10 @@ pub struct Cli {
     #[arg(short, long)]
     pub animation: Option<String>,
 
+    /// Directory to search for animations
+    #[arg(long, value_name = "DIR")]
+    pub animations_dir: Option<PathBuf>,
+
     /// Frames per second
     #[arg(long)]
     pub fps: Option<f32>,

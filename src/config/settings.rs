@@ -140,6 +140,16 @@ impl Config {
         if let Some(ref anim) = cli.animation {
             config.general.default_animation = anim.clone();
         }
+        if let Some(ref dir) = cli.animations_dir {
+            let resolved = if dir.is_absolute() {
+                dir.clone()
+            } else {
+                std::env::current_dir()
+                    .unwrap_or_else(|_| PathBuf::from("."))
+                    .join(dir)
+            };
+            config.animation.animations_dir = resolved.to_string_lossy().to_string();
+        }
         if let Some(fps) = cli.fps {
             config.animation.fps = fps;
         }
