@@ -5,29 +5,29 @@ loop_mode = "loop"
 transparent_char = " "
 
 [[frames]]
-lines = [
-    "   ",
-    " | ",
-    "   ",
-]
+lines = '''
+   
+ | 
+   
+'''
 
 [[frames]]
-lines = [
-    "   ",
-    " / ",
-    "   ",
-]
+lines = '''
+   
+ / 
+   
+'''
 
 [[frames]]
-lines = [
-    "   ",
-    " - ",
-    "   ",
-]
+lines = '''
+   
+ - 
+   
+'''
 
 [[frames]]
-lines = [
-    "   ",
-    " \\ ",
-    "   ",
-]
+lines = '''
+   
+ \ 
+   
+'''

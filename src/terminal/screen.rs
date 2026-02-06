@@ -1,5 +1,7 @@
 use bitflags::bitflags;
 
+pub const WIDE_CONTINUATION: char = '\0';
+
 bitflags! {
     #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
     pub struct CellAttributes: u8 {

@@ -1,9 +1,11 @@
 use serde::{Deserialize, Serialize};
 
+use crate::animation::width::line_display_width;
+
 /// A single frame of an animation
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Frame {
-    /// ASCII art content, each string is a row
+    /// Text art content, each string is a row
     pub lines: Vec<String>,
 }
 
@@ -11,7 +13,12 @@ impl Frame {
     /// Get dimensions (height, width)
     pub fn dimensions(&self) -> (usize, usize) {
         let height = self.lines.len();
-        let width = self.lines.iter().map(|l| l.chars().count()).max().unwrap_or(0);
+        let width = self
+            .lines
+            .iter()
+            .map(|l| line_display_width(l))
+            .max()
+            .unwrap_or(0);
         (height, width)
     }
 }
@@ -168,6 +175,14 @@ mod tests {
             lines: vec!["ABC".to_string(), "DE".to_string()],
         };
         assert_eq!(frame.dimensions(), (2, 3));
+    }
+
+    #[test]
+    fn test_frame_dimensions_wide_chars() {
+        let frame = Frame {
+            lines: vec!["漢字".to_string()],
+        };
+        assert_eq!(frame.dimensions(), (1, 4)); // each CJK char is width 2
     }
 
     #[test]

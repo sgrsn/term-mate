@@ -1,6 +1,6 @@
 use std::fmt::Write;
 
-use crate::terminal::screen::{Cell, CellAttributes, Color, Cursor};
+use crate::terminal::screen::{Cell, CellAttributes, Color, Cursor, WIDE_CONTINUATION};
 
 pub struct Renderer {
     last_fg: Color,
@@ -37,6 +37,9 @@ impl Renderer {
 
             for col in 0..cols {
                 let curr_cell = &curr[row][col];
+                if curr_cell.character == WIDE_CONTINUATION {
+                    continue;
+                }
                 let prev_cell = prev_row.and_then(|r| r.get(col));
 
                 // Skip if cell hasn't changed
@@ -85,6 +88,9 @@ impl Renderer {
             }
 
             for cell in row {
+                if cell.character == WIDE_CONTINUATION {
+                    continue;
+                }
                 self.apply_attributes(&mut output, cell);
                 output.push(cell.character);
             }
